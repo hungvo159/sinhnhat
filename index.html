@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Chúc Mừng Sinh Nhật, Linh 💜</title>
+<style>
+  :root {
+    --lavender: #9b7ecb;
+    --white: #fff;
+  }
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    font-family: 'Times New Roman', Times, serif;
+    background: linear-gradient(135deg, #9b7ecb, #b39ddb);
+    color: var(--white);
+    overflow: hidden;
+  }
+
+  .page {
+    display: none;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    inset: 0;
+  }
+  .active { display: flex; }
+
+  /* ===== PAGE 1 ===== */
+  .pass-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255,255,255,0.08);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    z-index: 3;
+  }
+
+  .avatar {
+    width: 140px; height: 140px;
+    border-radius: 12px; overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  }
+  .avatar img { width:100%; height:100%; object-fit:cover; }
+
+  h2 { margin: 0; }
+
+  .display {
+    background: rgba(255,255,255,0.15);
+    padding: 10px 30px;
+    border-radius: 8px;
+    font-size: 20px;
+    letter-spacing: 6px;
+  }
+
+  .keys {
+    display: grid;
+    grid-template-columns: repeat(3, 64px);
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .key {
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .15s;
+    user-select: none;
+  }
+  .key:hover { background: rgba(255,255,255,0.25); }
+
+  /* ===== PAGE 2 ===== */
+  .gift {
+    width: 300px;  /* tăng kích thước */
+    height: 300px;
+    cursor: pointer;
+    transition: transform .2s;
+    z-index: 3;
+  }
+  .gift:hover { transform: translateY(-10px) scale(1.05); }
+  .gift img { width: 100%; height: 100%; object-fit: contain; }
+
+  /* ===== PAGE 3 ===== */
+  .card3 {
+    text-align: center;
+    max-width: 700px;
+    background: rgba(155, 126, 203, 0.25);
+    backdrop-filter: blur(16px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 35px rgba(155, 126, 203, 0.45);
+    position: relative;
+    z-index: 3;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .card3:hover {
+    background: rgba(155, 126, 203, 0.35);
+    box-shadow: 0 0 40px rgba(155, 126, 203, 0.65);
+  }
+
+  .title {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(155, 126, 203, 0.7);
+  }
+
+  .msg {
+    white-space: pre-line;
+    line-height: 1.6;
+    font-size: 17px;
+    text-align: left;
+    color: #f6f0ff;
+  }
+
+  /* ----- Ảnh hai bên (cao bằng khung, rộng hơn) ----- */
+  .side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 160px;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 3;
+  }
+  .side img { width: 100%; height: 100%; object-fit: cover; }
+  .left { left: -180px; }
+  .right { right: -180px; }
+
+  /* canvas hiển thị trên nền */
+  canvas {
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  /* ----- Nền tím có overlay ----- */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      linear-gradient(rgba(155, 126, 203, 0.45), rgba(155, 126, 203, 0.45)),
+      url("anh2.jpg") center/cover no-repeat;
+    z-index: 0;
+  }
+
+  /* ===== 4 ảnh góc ===== */
+  .corner {
+    position: fixed;
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    z-index: 3;
+    border-radius: 8px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+  }
+  .corner.tl { top: 12px; left: 12px; }
+  .corner.tr { top: 12px; right: 12px; }
+  .corner.bl { bottom: 12px; left: 12px; }
+  .corner.br { bottom: 12px; right: 12px; }
+
+  .center-gif {
+    margin: 20px auto;
+    width: 160px; height: 140px;
+    border-radius: 12px; overflow: hidden;
+    z-index: 3;
+  }
+  .center-gif img { width:100%; height:100%; object-fit:cover; }
+
+</style>
+</head>
+<body>
+
+<!-- 4 ảnh góc -->
+<img src="ritachibi1.png" class="corner tl" alt="corner1">
+<img src="ritachibi2.png" class="corner tr" alt="corner2">
+<img src="anh_5_chibi-removebg-preview.png" class="corner bl" alt="corner3">
+<img src="anh_4-removebg-preview.png" class="corner br" alt="corner4">
+
+<!-- ===== PAGE 1 ===== -->
+<section class="page active" id="p1">
+  <div class="pass-card">
+    <div class="avatar">
+      <img src="ritacamhoa.png" alt="avatar">
+    </div>
+    <h2>NHẬP PASS ĐI NGƯỜI ĐẸP 💜</h2>
+    <div class="display" id="disp">● ● ● ● ● ● ●</div>
+    <div class="keys" id="keys">
+      <div class="key">1</div><div class="key">2</div><div class="key">3</div>
+      <div class="key">4</div><div class="key">5</div><div class="key">6</div>
+      <div class="key">7</div><div class="key">8</div><div class="key">9</div>
+      <div class="key">✔</div><div class="key">0</div><div class="key">✖</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAGE 2 ===== -->
+<section class="page" id="p2">
+  <div class="gift" id="gift">
+    <img src="hopqua.png" alt="gift">
+  </div>
+</section>
+
+<!-- ===== PAGE 3 ===== -->
+<section class="page" id="p3">
+  <canvas id="canvas"></canvas>
+  <div class="card3">
+    <div class="side left">
+      <img src="anh1.jpg" alt="">
+    </div>
+    <div class="side right">
+      <img src="anh3.jpg" alt="">
+    </div>
+    <h1 class="title">🎉 Chúc Mừng Sinh Nhật 🎂</h1>
+    <div class="msg" id="msg"></div>
+    <div class="center-gif">
+      <img src="KIKI.gif" alt="">
+    </div>
+  </div>
+</section>
+
+<audio id="music" src="cmsn.mp3" preload="auto"></audio>
+
+<script>
+const PASS="22102007";
+let input="";
+const disp=document.getElementById("disp");
+const keys=document.getElementById("keys");
+const p1=document.getElementById("p1");
+const p2=document.getElementById("p2");
+const p3=document.getElementById("p3");
+const msg=document.getElementById("msg");
+const music=document.getElementById("music");
+const gift=document.getElementById("gift");
+
+function setPage(p){[p1,p2,p3].forEach(e=>e.classList.remove("active"));p.classList.add("active");}
+function mask(){disp.textContent=input.length?"• ".repeat(input.length):"● ● ● ● ● ● ●";}
+keys.onclick=e=>{
+ if(!e.target.classList.contains("key"))return;
+ const v=e.target.textContent.trim();
+ if(v==="✖") input="";
+ else if(v==="✔"){ if(input===PASS) setPage(p2); else input=""; }
+ else input+=v;
+ mask();
+};
+mask();
+
+gift.onclick=()=>{
+ setPage(p3);
+ document.documentElement.style.setProperty('--lavender','#7e64b5');
+ music.play().catch(()=>{});
+ startTyping();
+ startFireworks();
+ startFalling();
+};
+
+const lines=[
+"Chúc em tuổi 18 thật nhiều niềm vui, mọi ước muốn của em đều trở thành hiện thực",
+"thật hạnh phúc và luôn được yêu thương bởi người em yêu quý.  💜",
+"Hãy bay cao, trải nghiệm nhiều hơn và trưởng thành hơn nữa em nhé 🎂🎁"
+];
+function startTyping(){
+  msg.innerHTML = "";
+  let line=0;
+  function showLine(){
+    if(line<lines.length){
+      const p=document.createElement("p");
+      p.textContent="";
+      msg.appendChild(p);
+      let i=0;
+      function type(){
+        if(i<lines[line].length){
+          p.textContent += lines[line][i++];
+          setTimeout(type,40);
+        } else {
+          line++; setTimeout(showLine,500);
+        }
+      }
+      type();
+    }
+  }
+  showLine();
+}
+
+/* --- hiệu ứng pháo hoa & rơi lấp lánh giữ nguyên --- */
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+let W=0,H=0;
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;W=canvas.width;H=canvas.height;}
+window.addEventListener('resize',resizeCanvas);
+resizeCanvas();
+let rockets=[],bursts=[],confetti=[],sparkles=[];
+function rand(a,b){return Math.random()*(b-a)+a;}
+function pickColor(){return `hsl(${Math.floor(Math.random()*360)},85%,${rand(45,65)}%)`;}
+function spawnRocket(){rockets.push({x:rand(W*0.15,W*0.85),y:H+10,vx:rand(-1.2,1.2),vy:rand(-7.5,-5),targetY:rand(H*0.18,H*0.45),color:pickColor(),life:0});}
+function createBurst(x,y,c){const n=40+Math.round(rand(20,60));for(let i=0;i<n;i++){const a=rand(0,Math.PI*2),s=rand(1.5,6.5);bursts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,color:c,alpha:1,decay:rand(0.008,0.02),size:rand(1.5,3.4)});}for(let i=0;i<8;i++){confetti.push({x:x+rand(-20,20),y:y+rand(-20,20),vx:rand(-2.5,2.5),vy:rand(-3,1),rot:rand(0,Math.PI*2),rotSpeed:rand(-0.08,0.08),w:rand(6,12),h:rand(4,8),color:pickColor(),life:80+Math.round(rand(0,60))});}}
+function spawnConfettiBackground(){for(let i=0;i<6;i++){confetti.push({x:rand(0,W),y:rand(-H*0.2,0),vx:rand(-0.6,0.6),vy:rand(0.4,1.6),rot:rand(0,Math.PI*2),rotSpeed:rand(-0.04,0.04),w:rand(6,12),h:rand(4,8),color:pickColor(),life:200+Math.round(rand(0,200))});}}
+function spawnSparkles(){for(let i=0;i<8;i++){sparkles.push({x:rand(0,W),y:rand(-H*0.3,0),vy:rand(0.6,1.6),size:rand(1,3),a:rand(0.2,0.95),sway:rand(0.4,1.8),t:rand(0,Math.PI*2)});}}
+let launched=false;
+function startFireworks(){if(launched)return;launched=true;setInterval(spawnRocket,650);setInterval(spawnConfettiBackground,900);setInterval(spawnSparkles,700);for(let i=0;i<3;i++)setTimeout(spawnRocket,i*200);requestAnimationFrame(loop);}
+function startFalling(){spawnConfettiBackground();spawnSparkles();}
+function loop(){ctx.clearRect(0,0,W,H);for(let s of sparkles){s.t+=0.01;s.x+=Math.sin(s.t)*0.25;s.y+=s.vy;ctx.globalAlpha=s.a*(0.6+0.4*Math.sin(s.t*1.5));ctx.beginPath();const g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.size*5);g.addColorStop(0,`rgba(255,255,255,${0.9*s.a})`);g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(s.x-s.size*5,s.y-s.size*5,s.size*10,s.size*10);ctx.globalAlpha=1;ctx.fillStyle='rgba(255,255,255,0.9)';ctx.beginPath();ctx.arc(s.x,s.y,s.size,0,Math.PI*2);ctx.fill();}sparkles=sparkles.filter(s=>s.y<H+20);
+for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];ctx.beginPath();ctx.fillStyle=r.color;ctx.globalAlpha=0.9;ctx.arc(r.x,r.y,3.2,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;r.x+=r.vx;r.y+=r.vy;r.vy+=0.12;r.life++;if(r.y<=r.targetY||r.life>240){createBurst(r.x,r.y,r.color);rockets.splice(i,1);}}
+for(let i=bursts.length-1;i>=0;i--){const b=bursts[i];b.vx*=0.995;b.vy*=0.995;b.vy+=0.06;b.x+=b.vx;b.y+=b.vy;b.alpha-=b.decay;if(b.alpha>0){ctx.globalCompositeOperation='lighter';ctx.fillStyle=b.color;ctx.globalAlpha=Math.max(0,b.alpha);ctx.beginPath();ctx.arc(b.x,b.y,b.size,0,Math.PI*2);ctx.fill();ctx.globalAlpha=Math.min(0.35,b.alpha*0.3);const g=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.size*6);g.addColorStop(0,b.color);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(b.x-b.size*6,b.y-b.size*6,b.size*12,b.size*12);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;}else{bursts.splice(i,1);}}
+for(let i=confetti.length-1;i>=0;i--){const f=confetti[i];f.x+=f.vx;f.y+=f.vy;f.vy+=0.02;f.rot+=f.rotSpeed;f.life--;ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot);ctx.fillStyle=f.color;ctx.fillRect(-f.w/2,-f.h/2,f.w,f.h);ctx.restore();if(f.life<=0||f.y>H+30)confetti.splice(i,1);}
+requestAnimationFrame(loop);}
+resizeCanvas();
+</script>
+</body>
+</html>
